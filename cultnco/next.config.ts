@@ -1,7 +1,21 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  output: "standalone",
+  // preview only: delete this block when we launch fr
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          {
+            key: "X-Robot-Tag",
+            value: "noindex, nofollow",
+          },
+        ],
+      },
+    ];
+  },
   experimental: {
     agentFeedback: true,
   },
