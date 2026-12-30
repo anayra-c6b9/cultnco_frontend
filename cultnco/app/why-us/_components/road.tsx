@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 type Point = { x: number; y: number };
-type Shape = { width: number; height: number; road: string; loops: string[] };
+type Shape = { width: number; height: number; road: string };
 
 // The road runs on a little, so the dot rolls into the yellow section below.
 const OVERRUN = 48;
@@ -18,8 +18,7 @@ const curve = (from: Point, to: Point) => {
 
 /**
  * Draws a road through every [data-node] inside it, wherever the layout puts
- * them, and rolls the yellow dot along it as the page scrolls. Steps with
- * data-loop also get a dashed arrow back to the step before.
+ * them, and rolls the yellow dot along it as the page scrolls.
  */
 export default function Road({ children }: { children: React.ReactNode }) {
   const boxRef = useRef<HTMLDivElement>(null);
@@ -55,17 +54,7 @@ export default function Road({ children }: { children: React.ReactNode }) {
       [...points, end].forEach((point, index, all) => {
         if (index > 0) road += curve(all[index - 1], point);
       });
-
-      const r = nodes[0].offsetWidth / 2;
-      const loops = nodes.flatMap((node, index) => {
-        if (!("loop" in node.dataset)) return [];
-        const from = points[index];
-        const to = points[index - 1];
-        const x = to.x + r * 0.85;
-        const y = to.y + r * 1.05;
-        return `M${from.x + r * 1.25} ${from.y}C${to.x + r * 0.9} ${from.y} ${to.x + r * 1.7} ${from.y - (from.y - to.y) * 0.4} ${x} ${y}`;
-      });
-      setShape({ width: area.width, height: area.height, road, loops });
+      setShape({ width: area.width, height: area.height, road });
     }
 
     const observer = new ResizeObserver(measure);
@@ -154,29 +143,6 @@ export default function Road({ children }: { children: React.ReactNode }) {
             d={shape.road}
             className="stroke-brand [stroke-width:16] md:[stroke-width:30]"
           />
-          <defs>
-            <marker
-              id="back"
-              viewBox="0 0 10 10"
-              refX="5"
-              refY="5"
-              markerWidth="5"
-              markerHeight="5"
-              orient="auto"
-            >
-              <path d="M0 0L10 5L0 10Z" className="fill-foreground" />
-            </marker>
-          </defs>
-          {shape.loops.map((loop, index) => (
-            <path
-              key={index}
-              d={loop}
-              markerEnd="url(#back)"
-              strokeLinecap="butt"
-              strokeDasharray="9 7"
-              className="stroke-foreground [stroke-width:2.5] md:[stroke-width:4]"
-            />
-          ))}
         </svg>
       )}
       <div

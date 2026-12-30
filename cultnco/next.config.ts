@@ -9,7 +9,7 @@ const nextConfig: NextConfig = {
         source: "/:path*",
         headers: [
           {
-            key: "X-Robot-Tag",
+            key: "X-Robots-Tag",
             value: "noindex, nofollow",
           },
         ],

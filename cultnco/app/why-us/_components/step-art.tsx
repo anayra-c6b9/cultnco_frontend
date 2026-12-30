@@ -46,57 +46,6 @@ const Strategy = () => (
   </>
 );
 
-const Base = () => (
-  <>
-    {[
-      [18, 122],
-      [90, 122],
-      [162, 122],
-      [54, 74],
-    ].map(([x, y]) => (
-      <rect key={x} x={x} y={y} width="64" height="40" rx="4" fill={INK} />
-    ))}
-    <g className="transition-transform duration-500 group-hover:translate-y-3">
-      <rect x="126" y="60" width="64" height="40" rx="4" fill={Y} />
-    </g>
-    <path d="M158 8V50" stroke={INK} strokeWidth="7" />
-  </>
-);
-
-const Review = () => (
-  <>
-    <rect x="14" y="16" width="212" height="148" rx="12" fill={INK} />
-    {[34, 52, 70].map((x) => (
-      <circle key={x} cx={x} cy="34" r="6" fill={PAPER} />
-    ))}
-    <path d="M44 104Q120 34 196 104Q120 174 44 104Z" fill={PAPER} />
-    <circle cx="120" cy="104" r="28" fill={Y} />
-    <circle cx="120" cy="104" r="12" fill="#0a0a0a" />
-  </>
-);
-
-const Refine = () => (
-  <>
-    {[
-      [38, 160],
-      [90, 78],
-      [142, 126],
-    ].map(([y, x], i) => (
-      <g key={y}>
-        <path d={`M20 ${y}H220`} stroke={INK} strokeWidth="12" strokeLinecap="round" />
-        <circle
-          cx={x}
-          cy={y}
-          r="20"
-          fill={i === 1 ? Y : INK}
-          stroke={PAPER}
-          strokeWidth="7"
-        />
-      </g>
-    ))}
-  </>
-);
-
 const Live = () => (
   <>
     <rect x="24" y="42" width="192" height="96" rx="48" fill={INK} />
@@ -105,26 +54,7 @@ const Live = () => (
   </>
 );
 
-const Grow = () => (
-  <>
-    {[
-      [38, 126, 13],
-      [92, 98, 18],
-      [152, 66, 24],
-    ].map(([x, y, r]) => (
-      <g key={x}>
-        <path d={`M${x} 172V${y}`} stroke={INK} strokeWidth="8" />
-        <path d={`M${x} 154Q${x + 20} 152 ${x + 24} 134Q${x + 2} 134 ${x} 154Z`} fill={INK} />
-        <circle cx={x} cy={y} r={r} fill={INK} />
-      </g>
-    ))}
-    <path d="M206 172V34" stroke={INK} strokeWidth="8" />
-    <circle cx="206" cy="36" r="30" fill={Y} />
-    <path d="M14 172H232" stroke={INK} strokeWidth="8" strokeLinecap="round" />
-  </>
-);
-
-const ART = [Listen, Research, Show, Strategy, Base, Review, Refine, Live, Grow];
+const ART = [Listen, Research, Strategy, Show, Live];
 
 export default function StepArt({ index }: { index: number }) {
   const Drawing = ART[index];

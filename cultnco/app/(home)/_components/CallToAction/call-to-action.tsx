@@ -15,10 +15,16 @@ export default function CallToAction() {
         <h2 className="font-display text-5xl leading-none font-extrabold tracking-tight text-balance md:text-7xl">
           Your next chapter starts here.
         </h2>
-        <p className="mt-6 max-w-md text-lg md:text-xl">
-          Take your business to the world with our team by your side. Tell us
-          what you&apos;re building and we&apos;ll help it grow.
-        </p>
+        <div className="mt-6 max-w-xl space-y-4 text-lg md:text-xl">
+          <p>
+            From digital culture and social media trends to brand strategy,
+            creative campaigns and marketing.
+          </p>
+          <p>
+            Explore with us to do what moves people, shapes conversation and
+            influences your brand&apos;s growth.
+          </p>
+        </div>
         <Link
           href="/contacts"
           className="mt-10 inline-block rounded-full bg-black px-9 py-5 text-lg font-semibold text-white transition-transform hover:scale-105"

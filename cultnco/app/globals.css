@@ -46,7 +46,7 @@ body {
   }
 }
 
-/* ---------- Homepage motion (off for visitors who prefer less motion) ---------- */
+/* ---------- Motion (off for visitors who prefer less motion) ---------- */
 
 @media (prefers-reduced-motion: no-preference) {
   .orbit {
@@ -56,6 +56,39 @@ body {
 
   .rec {
     animation: rec 1.6s steps(1) infinite;
+  }
+
+  /* About Us: be seen, be remembered, be chosen */
+  .seen-signal,
+  .seen-dot,
+  .chosen-dot {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .seen-signal {
+    animation: seen-signal 2.4s ease-out both;
+  }
+
+  .seen-dot {
+    animation: seen-dot 2.4s ease-in-out both;
+  }
+
+  .remembered {
+    animation: remembered 2.4s ease-in-out both;
+  }
+
+  .chosen-ring {
+    animation: chosen-ring 3.6s ease-in-out both;
+  }
+
+  .chosen-dot {
+    animation: chosen-dot 3.6s ease-out both;
+  }
+
+  /* Wait on the first frame until play-once.tsx says it is in view */
+  .play-once:not([data-playing]) * {
+    animation-play-state: paused;
   }
 
   /* Words light up as the statement scrolls through the screen */
@@ -88,5 +121,72 @@ body {
 @keyframes light-up {
   from {
     opacity: 0.2;
+  }
+}
+
+/* These play once and end on the finished drawing */
+@keyframes seen-signal {
+  0%,
+  50% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  51% {
+    opacity: 0.6;
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+/* Starts at the size of the small dots beside it */
+@keyframes seen-dot {
+  0%,
+  12% {
+    transform: scale(0.24);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+  65%,
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes remembered {
+  0%,
+  12% {
+    transform: translateX(var(--from));
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* 94px is the distance between two dots */
+@keyframes chosen-ring {
+  0%,
+  12% {
+    transform: translateX(-94px);
+  }
+  40%,
+  52% {
+    transform: translateX(94px);
+  }
+  80%,
+  to {
+    transform: none;
+  }
+}
+
+@keyframes chosen-dot {
+  0%,
+  80% {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
   }
 }

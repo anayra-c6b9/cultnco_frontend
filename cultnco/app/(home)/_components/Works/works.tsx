@@ -1,6 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
-import WorkArt, { workColors } from "@/app/_components/Works/work-art";
+import WorkPicture from "@/app/_components/Works/work-picture";
 import { WORKS } from "@/app/_components/Works/works-data";
 import WorksSlider from "./works-slider";
 
@@ -19,7 +18,7 @@ export default function Works() {
         </Link>
       </div>
       <WorksSlider>
-        {WORKS.slice(0, 6).map(({ slug, title, service, image }, index) => (
+        {WORKS.slice(0, 6).map(({ slug, title, service, color, cover }, index) => (
           <li
             key={slug}
             className={`w-[80vw] shrink-0 snap-start ${index % 2 ? "md:w-88" : "md:w-150"}`}
@@ -30,20 +29,10 @@ export default function Works() {
               className="group block"
             >
               <div
-                style={workColors(index)}
+                style={{ background: color }}
                 className="relative h-96 overflow-hidden rounded-3xl border border-foreground/10 md:h-120"
               >
-                {image ? (
-                  <Image
-                    src={image}
-                    alt={title}
-                    fill
-                    sizes="(min-width: 768px) 600px, 80vw"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                  />
-                ) : (
-                  <WorkArt index={index} />
-                )}
+                <WorkPicture picture={cover} />
               </div>
               <h3 className="mt-4 text-xl font-semibold">{title}</h3>
               <p className="text-foreground/60">{service}</p>

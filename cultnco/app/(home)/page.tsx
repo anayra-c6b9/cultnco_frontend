@@ -1,3 +1,4 @@
+import Plan from "@/app/why-us/_components/plan";
 import CallToAction from "./_components/CallToAction/call-to-action";
 import Hero from "./_components/Hero/hero";
 import Services from "./_components/Services/services";
@@ -13,6 +14,7 @@ export default function Home() {
       <Services />
       <Works />
       <Testimonials />
+      <Plan title="h2" />
       <CallToAction />
     </main>
   );

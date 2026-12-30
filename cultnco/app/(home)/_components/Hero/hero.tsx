@@ -40,11 +40,16 @@ export default function Hero() {
       <HoppingTitle />
 
       <div className="relative flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-        <p className="max-w-xl text-lg leading-relaxed text-foreground/80 md:text-xl">
-          Unlock your brand&apos;s potential with our creativity and expertise.
-          We build brand identities people trust, the kind that turn viewers
-          into loyal customers.
-        </p>
+        <div className="max-w-xl">
+          <p className="font-display text-2xl font-bold tracking-tight md:text-3xl">
+            Your Trend, Our Rituals
+          </p>
+          <p className="mt-3 text-lg leading-relaxed text-foreground/80 md:text-xl md:leading-relaxed">
+            Cultnco. is a branding and social media marketing agency that turns
+            customers into communities through strategy, content and brand
+            rituals.
+          </p>
+        </div>
         <div className="flex flex-wrap gap-3">
           <Link
             href="/contacts"

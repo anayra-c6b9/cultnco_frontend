@@ -1,11 +1,19 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
-import { TESTIMONIALS } from "./testimonials-data";
+import { reviewOf, WORKS } from "@/app/_components/Works/works-data";
+
+// The reviews live with the projects, in works-data.ts.
+const REVIEWS = WORKS.flatMap((work) => {
+  const review = reviewOf(work);
+  return review ? [{ ...review, slug: work.slug, company: work.title }] : [];
+});
 
 /** Client names on one side. Picking one shows what they said. */
 export default function Testimonials() {
   const [active, setActive] = useState(0);
+  if (REVIEWS.length === 0) return null;
 
   return (
     <section className="px-4 py-20 md:px-8 md:py-32">
@@ -14,8 +22,8 @@ export default function Testimonials() {
       </h2>
       <div className="grid gap-10 md:grid-cols-[2fr_3fr] md:gap-16">
         <ul className="-mx-4 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none] md:mx-0 md:flex-col md:gap-0 md:px-0">
-          {TESTIMONIALS.map(({ company }, index) => (
-            <li key={company} className="shrink-0">
+          {REVIEWS.map(({ slug, company }, index) => (
+            <li key={slug} className="shrink-0">
               <button
                 type="button"
                 aria-pressed={index === active}
@@ -33,22 +41,28 @@ export default function Testimonials() {
 
         {/* All quotes share one spot, so the page doesn't jump between them */}
         <div aria-live="polite" className="grid">
-          {TESTIMONIALS.map(({ company, quote, person, role }, index) => (
+          {REVIEWS.map(({ slug, text, person, role }, index) => (
             <figure
-              key={company}
+              key={slug}
               className={`col-start-1 row-start-1 flex flex-col gap-8 transition duration-500 ${
                 index === active ? "" : "invisible translate-y-4 opacity-0"
               }`}
             >
               <blockquote className="font-display text-2xl leading-snug font-bold tracking-tight md:text-4xl md:leading-tight">
-                {quote}
+                {text}
               </blockquote>
               <figcaption className="text-lg">
                 <span className="font-semibold">{person}</span>
                 <span className="block text-foreground/60">
-                  {role}, {company}
+                  {role}
                 </span>
               </figcaption>
+              <Link
+                href={`/our-works/${slug}`}
+                className="self-start border-b-2 border-brand pb-1 font-semibold transition-colors hover:bg-brand hover:text-black"
+              >
+                See the project
+              </Link>
             </figure>
           ))}
         </div>

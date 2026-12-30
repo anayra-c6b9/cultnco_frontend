@@ -1,6 +1,6 @@
 const TEXT =
-  "Real results come from marketing that turns attention into growth. We build momentum across social media and turn targeted ads into sales you can see for yourself.";
-const HIGHLIGHT = ["attention", "growth.", "sales"];
+  "Every brand has the potential to become a movement. Cultnco. builds bold brands, shapes digital culture and creates marketing rituals that make people notice, connect and follow. We don't chase attention, we create what earns it.";
+const HIGHLIGHT = ["movement.", "follow.", "earns"];
 
 /** One big sentence. Its words light up as you scroll (see globals.css). */
 export default function Statement({ text = TEXT, highlight = HIGHLIGHT }) {

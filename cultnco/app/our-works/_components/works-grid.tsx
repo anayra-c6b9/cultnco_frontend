@@ -1,10 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { flushSync } from "react-dom";
-import WorkArt, { workColors } from "@/app/_components/Works/work-art";
+import WorkPicture from "@/app/_components/Works/work-picture";
 import { WORKS } from "@/app/_components/Works/works-data";
 
 const ALL = "All";
@@ -69,35 +68,25 @@ export default function WorksGrid() {
       </div>
 
       <ul className="grid auto-rows-[13rem] grid-flow-dense grid-cols-2 gap-3 md:auto-rows-[18rem] md:gap-4 lg:grid-cols-4">
-        {shown.map(({ slug, title, service, image, index }, position) => (
+        {shown.map(({ slug, title, service, color, cover, index }, position) => (
           <li
             key={slug}
             style={{
-              ...workColors(index),
+              background: color,
               viewTransitionName: `work-${index}`,
             }}
-            className={`group relative overflow-hidden rounded-3xl border border-foreground/10 ${sizeOf(position, shown.length)}`}
+            className={`group relative overflow-hidden rounded-3xl border border-foreground/10 text-white ${sizeOf(position, shown.length)}`}
           >
             <Link
               href={`/our-works/${slug}`}
               prefetch={true}
               className="flex h-full flex-col rounded-3xl -outline-offset-4"
             >
-              <div className="relative min-h-0 flex-1 p-4 md:p-6">
-                {image ? (
-                  <Image
-                    src={image}
-                    alt=""
-                    fill
-                    sizes="(min-width: 1024px) 50vw, 100vw"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                  />
-                ) : (
-                  <WorkArt index={index} />
-                )}
+              <div className="relative min-h-0 flex-1">
+                <WorkPicture picture={cover} />
               </div>
               <div
-                style={workColors(index)}
+                style={{ background: color }}
                 className="relative px-4 py-3 md:px-6 md:py-4"
               >
                 <h2 className="font-display leading-tight font-bold md:text-xl">
