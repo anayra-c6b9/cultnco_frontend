@@ -7,6 +7,9 @@ export const metadata: Metadata = {
   title: "Contacts | Cultnco",
   description:
     "Tell Cultnco about your brand. Send an enquiry or email us about branding, social media, marketing, media production and print.",
+  alternates: {
+    canonical: "/contacts",
+  },
 };
 
 const NEXT = [
@@ -24,8 +27,7 @@ export default function Contacts() {
         </div>
         <div>
           <h1 className="font-display text-[13vw] leading-[0.95] font-extrabold tracking-[-0.045em] lg:text-[7.5vw]">
-            Let&apos;s get you{" "}
-            <br />
+            Let&apos;s get you <br />
             started
             <span className="ml-[0.06em] inline-block size-[0.19em] rounded-full bg-brand" />
           </h1>

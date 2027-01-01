@@ -9,9 +9,9 @@ RUN pnpm build
 FROM node:24-slim
 WORKDIR /app
 ENV NODE_ENV=production PORT=3000
-COPY --from=build /app/.next/standalone ./
-COPY --from=build /app/.next/static ./.next/static
-COPY --from=build /app/public ./public
+COPY --chown=node:node --from=build /app/.next/standalone ./
+COPY --chown=node:node --from=build /app/.next/static ./.next/static
+COPY --chown=node:node --from=build /app/public ./public
 USER node
 EXPOSE 3000
 CMD ["sh", "-c", "HOSTNAME=0.0.0.0 exec node server.js"]

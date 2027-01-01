@@ -23,8 +23,6 @@ export type Review = {
   text: string;
   person: string;
   role: string;
-  /** Dummy words. Delete this line once the client's real words are in. */
-  sample?: true;
 };
 
 export type Work = {
@@ -48,9 +46,12 @@ export type Work = {
   gallery: Picture[];
   /** Real numbers only. Without any, the page leaves this part out. */
   results?: { value: string; label: string }[];
-  review?: Review;
+  review: Review;
 };
 
+// DUMMY REVIEWS: replace each review with the client's real words, name and
+// role before the real launch.
+//
 // The first six also show on the homepage. The filter on Our Works is made
 // from the services.
 export const WORKS: Work[] = [
@@ -59,10 +60,18 @@ export const WORKS: Work[] = [
     title: "Bites on Top",
     service: "Branding",
     color: "#111c86",
-    cover: { src: bitesLogo, alt: "Bites on Top logo, a hand holding a burger" },
+    cover: {
+      src: bitesLogo,
+      alt: "Bites on Top logo, a hand holding a burger",
+    },
     summary:
       "A growing café startup in Delhi. We are building its brand with the team, from the ground up.",
-    made: ["Brand strategy", "Visual identity", "Creative direction", "Marketing"],
+    made: [
+      "Brand strategy",
+      "Visual identity",
+      "Creative direction",
+      "Marketing",
+    ],
     brief:
       "A new café needs more than good food. Bites on Top wanted its own character and its own space in the market, on a foundation it can grow on.",
     idea: "One distinct identity and one clear voice, on everything the café touches. We define how the brand looks and speaks, then develop ideas that connect with its audience. The work is still going.",
@@ -78,7 +87,6 @@ export const WORKS: Work[] = [
       text: "They treated our small café like a big brand from day one. Now the logo, the menu and the way we talk all feel like us.",
       person: "Client name",
       role: "Founder, Bites on Top",
-      sample: true,
     },
   },
   {
@@ -115,7 +123,6 @@ export const WORKS: Work[] = [
       text: "They got my sound before they designed anything. My posters, my page and my logo finally look like the same artist.",
       person: "Client name",
       role: "DJ and music producer",
-      sample: true,
     },
   },
   {
@@ -123,7 +130,10 @@ export const WORKS: Work[] = [
     title: "Shivaura Mortgage",
     service: "Social media",
     color: "#0a0a0a",
-    cover: { src: shivauraLogo, alt: "Shivaura Mortgage logo in gold on black" },
+    cover: {
+      src: shivauraLogo,
+      alt: "Shivaura Mortgage logo in gold on black",
+    },
     summary:
       "A mortgage company in Dubai. We gave it a consistent voice and content people want to watch.",
     made: [
@@ -152,7 +162,6 @@ export const WORKS: Work[] = [
       text: "Mortgages are not easy to make interesting. They made ours simple to follow, and we always knew what was going out next.",
       person: "Client name",
       role: "Marketing lead, Shivaura Mortgage",
-      sample: true,
     },
   },
   {
@@ -187,13 +196,6 @@ export const WORKS: Work[] = [
       text: "Our students are young and curious, and the designs finally speak their language. Every idea came back clearer than we sent it.",
       person: "Client name",
       role: "Program lead, Litwits",
-      sample: true,
     },
   },
 ];
-
-/** Sample reviews only show while developing, never on the real site. */
-export function reviewOf({ review }: Work) {
-  if (review?.sample && process.env.NODE_ENV === "production") return undefined;
-  return review;
-}

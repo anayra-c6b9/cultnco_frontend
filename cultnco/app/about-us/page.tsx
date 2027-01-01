@@ -10,6 +10,9 @@ export const metadata: Metadata = {
   title: "About Us | Cultnco",
   description:
     "Cultnco is a social media and brand marketing agency started by Aryan Gurung and Tisha Singh.",
+  alternates: {
+    canonical: "/about-us",
+  },
 };
 
 const DARK_CARD = "border border-white/15 bg-[#1c1c1c] text-white";
@@ -34,14 +37,13 @@ export default function AboutUs() {
       <header className="grid items-end gap-12 px-4 pt-20 pb-20 md:px-8 md:pt-32 md:pb-28 lg:grid-cols-[3fr_2fr]">
         <div>
           <h1 className="font-display text-[17vw] leading-[0.95] font-extrabold tracking-[-0.045em] lg:text-[11vw]">
-            It takes{" "}
-            <br />
+            It takes <br />
             two
             <span className="ml-[0.06em] inline-block size-[0.19em] rounded-full bg-brand" />
           </h1>
           <p className="mt-10 max-w-xl text-lg leading-relaxed text-foreground/80 md:text-xl">
-            Cultnco. began with two minds: Creativity and Direction, just like
-            a C and a dot. Alone a letter, together an impact.
+            Cultnco. began with two minds: Creativity and Direction, just like a
+            C and a dot. Alone a letter, together an impact.
           </p>
         </div>
         <div className="max-w-sm max-lg:hidden lg:justify-self-end">
@@ -106,9 +108,9 @@ export default function AboutUs() {
             </h2>
             <p className="mt-8 max-w-lg text-lg leading-relaxed text-foreground/80 md:text-xl">
               Whether you run a corner shop or a large company, your brand
-              deserves to be seen, remembered and chosen. We, Cultnco, are
-              your very own creative branding and marketing agency that will
-              turn attention into sales.
+              deserves to be seen, remembered and chosen. We, Cultnco, are your
+              very own creative branding and marketing agency that will turn
+              attention into sales.
             </p>
           </div>
           <SizesArt />

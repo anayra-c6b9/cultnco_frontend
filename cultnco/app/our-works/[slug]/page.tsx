@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import CallToAction from "@/app/(home)/_components/CallToAction/call-to-action";
 import WorkPicture from "@/app/_components/Works/work-picture";
-import { reviewOf, WORKS } from "@/app/_components/Works/works-data";
+import { WORKS } from "@/app/_components/Works/works-data";
 
 // Everything here depends on the project, so there is nothing to show before
 // it is known. Links to this page use prefetch={true} to load it early instead.
@@ -22,6 +22,9 @@ export async function generateMetadata({
   return {
     title: `${work.title}, ${work.service} | Cultnco`,
     description: work.summary,
+    alternates: {
+      canonical: `/our-works/${slug}`,
+    },
   };
 }
 
@@ -33,8 +36,7 @@ export default async function CaseStudy({
   if (index === -1) notFound();
 
   const { title, service, color, cover, summary, year } = WORKS[index];
-  const { made, brief, idea, gallery, results } = WORKS[index];
-  const review = reviewOf(WORKS[index]);
+  const { made, brief, idea, gallery, results, review } = WORKS[index];
   const next = WORKS[(index + 1) % WORKS.length];
 
   return (
@@ -56,7 +58,9 @@ export default async function CaseStudy({
         </div>
       </header>
 
-      <dl className={`grid grid-cols-2 gap-8 px-4 py-12 md:px-8 md:py-16 ${year ? "md:grid-cols-[1fr_1fr_2fr]" : "md:grid-cols-[1fr_2fr]"}`}>
+      <dl
+        className={`grid grid-cols-2 gap-8 px-4 py-12 md:px-8 md:py-16 ${year ? "md:grid-cols-[1fr_1fr_2fr]" : "md:grid-cols-[1fr_2fr]"}`}
+      >
         <Fact label="Service">{service}</Fact>
         {year && <Fact label="Year">{year}</Fact>}
         <div className="col-span-2 md:col-span-1">
@@ -108,25 +112,21 @@ export default async function CaseStudy({
         </section>
       )}
 
-      {review && (
-        <section
-          className="grid gap-10 px-4 pt-24 md:grid-cols-[1fr_2fr] md:gap-8 md:px-8 md:pt-36"
-        >
-          <h2 className="font-display text-3xl font-extrabold tracking-tight md:text-4xl">
-            In their words
-            <span className="ml-[0.1em] inline-block size-[0.24em] rounded-full bg-brand" />
-          </h2>
-          <figure>
-            <blockquote className="max-w-4xl font-display text-3xl leading-tight font-bold tracking-tight text-pretty md:text-5xl md:leading-tight">
-              {review.text}
-            </blockquote>
-            <figcaption className="mt-8 text-lg">
-              <span className="font-semibold">{review.person}</span>
-              <span className="block text-foreground/60">{review.role}</span>
-            </figcaption>
-          </figure>
-        </section>
-      )}
+      <section className="grid gap-10 px-4 pt-24 md:grid-cols-[1fr_2fr] md:gap-8 md:px-8 md:pt-36">
+        <h2 className="font-display text-3xl font-extrabold tracking-tight md:text-4xl">
+          In their words
+          <span className="ml-[0.1em] inline-block size-[0.24em] rounded-full bg-brand" />
+        </h2>
+        <figure>
+          <blockquote className="max-w-4xl font-display text-3xl leading-tight font-bold tracking-tight text-pretty md:text-5xl md:leading-tight">
+            {review.text}
+          </blockquote>
+          <figcaption className="mt-8 text-lg">
+            <span className="font-semibold">{review.person}</span>
+            <span className="block text-foreground/60">{review.role}</span>
+          </figcaption>
+        </figure>
+      </section>
 
       <Link
         href={`/our-works/${next.slug}`}

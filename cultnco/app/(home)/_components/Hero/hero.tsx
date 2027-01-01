@@ -4,7 +4,7 @@ import HoppingTitle from "./hopping-title";
 // Rings with a gap, like the C in the logo, turning at different speeds.
 const RINGS = Array.from({ length: 9 }, (_, i) => ({
   radius: 24 + i * 22,
-  speed: `${(i % 2 ? -1 : 1) * (38 + i * 9)}s`,
+  speed: `${(i % 2 ? -1 : 1) * (12 + i * 3)}s`,
 }));
 
 export default function Hero() {

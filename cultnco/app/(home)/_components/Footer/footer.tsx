@@ -17,10 +17,19 @@ type Item = { label: string; href?: string };
 // PLACEHOLDERS: add an href to turn one into a link, for example
 // { label: "Instagram", href: "https://instagram.com/yourname" }
 const SOCIALS: Item[] = [
-  { label: "Instagram" },
-  { label: "Facebook" },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/cultnco.in/?utm_source=ig_web_button_share_sheet",
+  },
+  {
+    label: "Facebook",
+    href: "https://www.facebook.com/profile.php?id=61597954994046",
+  },
   { label: "TikTok" },
-  { label: "LinkedIn" },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/cultnco-india-950791459/",
+  },
 ];
 
 // The email comes from contact-details.ts. For a phone, use href: "tel:+123456789"
@@ -41,6 +50,8 @@ function List({ title, items }: { title: string; items: Item[] }) {
               <Link
                 href={href}
                 className="inline-block py-1 underline-offset-4 hover:text-foreground hover:underline hover:decoration-brand hover:decoration-2"
+                target={href.startsWith("http") ? "_blank" : undefined}
+                rel={href.startsWith("http") ? "noopener" : undefined}
               >
                 {label}
               </Link>

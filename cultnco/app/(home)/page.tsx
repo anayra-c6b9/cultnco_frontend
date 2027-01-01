@@ -5,6 +5,11 @@ import Services from "./_components/Services/services";
 import Statement from "./_components/Statement/statement";
 import Testimonials from "./_components/Testimonials/testimonials";
 import Works from "./_components/Works/works";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function Home() {
   return (
